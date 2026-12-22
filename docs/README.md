@@ -1,26 +1,54 @@
-# Architecture diagrams (teaching set)
+# Project Documentation
 
-Regenerate any time after code changes:
+This directory contains architecture diagrams, application
+workflows and technical documentation for the PlayVault
+full-stack application deployed on Google Cloud Platform.
 
-```bash
-python docs/generate_diagrams.py
-```
+## GCP Infrastructure Documentation
 
-Suggested class order:
+| Document | Description |
+|----------|-------------|
+| GCP Architecture | Compute Engine, VPC, load balancer and MIG |
+| Deployment Guide | Step-by-step GCP infrastructure deployment |
+| Autoscaling | CPU-based horizontal scaling configuration |
+| Testing and Validation | Health checks and deployment results |
 
-| # | Image | Use it to explain |
-|---|-------|-------------------|
-| 01 | `01-aws-architecture.png` | The 2 EC2 + RDS + SMTP topology, ports, security groups, and why this is one monolith behind one Nginx |
-| 02 | `02-frontend-services-map.png` | All 9 "services", their files, their login gate, their cart store, and the API each one calls |
-| 03 | `03-signup-otp-flow.png` | `pending_signups` staging table and the 2-request OTP signup |
-| 04 | `04-login-otp-flow.png` | Password check + the once-per-calendar-day OTP rule |
-| 05 | `05-cart-checkout-flow.png` | Everything `POST /api/orders` writes in a single transaction, plus the async receipt e-mail |
-| 06 | `06-api-endpoints.png` | Every route, what it touches, and what the server actually authenticates (nothing) |
-| 07 | `07-database-schema.png` | 8 tables, foreign keys, cascade behaviour, runtime `CREATE TABLE` |
-| 08 | `08-security-findings.png` | Prioritised fix list with the exact file behind each problem |
-| 09 | `09-deployment-order.png` | RDS -> backend -> frontend build order and the 2 mistakes that break the demo |
-| 10 | `10-request-cheatsheet.png` | One click traced through all 5 layers, and how to debug backwards from an error |
-| 11 | `11-service-communication-map.png` | Single-page fan-in: all 9 pages -> Nginx -> the 6 Flask route groups -> the 7 tables -> SMTP, plus what bypasses the proxy |
+## Application Architecture
 
-Every statement in these images was read from `backend/app.py`, `backend/test.sql`,
-`frontend/main/google-store.conf` and the `frontend/*` pages - not from the README.
+| Diagram | Description |
+|---------|-------------|
+| 02-frontend-services-map.png | Frontend modules and API communication |
+| 03-signup-otp-flow.png | User registration and OTP verification |
+| 04-login-otp-flow.png | Login and OTP authentication workflow |
+| 05-cart-checkout-flow.png | Shopping cart and order processing |
+| 06-api-endpoints.png | Flask REST API endpoints |
+| 07-database-schema.png | MySQL database schema |
+| 08-security-findings.png | Application security findings |
+| 10-request-cheatsheet.png | End-to-end request troubleshooting |
+| 11-service-communication-map.png | Application component communication |
+
+## Infrastructure Overview
+
+- Google Cloud Compute Engine
+- Custom VPC and firewall rules
+- NGINX frontend on port 8080
+- Flask backend on port 5000
+- Cloud SQL for MySQL
+- Regional external Application Load Balancer
+- Custom VM image
+- Instance template
+- Managed Instance Group
+- CPU-based autoscaling
+- HTTP health checks
+
+## Documentation Status
+
+The application diagrams are inherited from the original
+application and are retained for reference. They may contain
+legacy deployment references.
+
+GCP-specific architecture diagrams and deployment guides
+are being prepared separately.
+
+The legacy diagram generation script requires updating
+before it can regenerate GCP-specific diagrams.

@@ -1,223 +1,189 @@
-# Smart eCommerce Platform1
-<img src="ops.png" width="1700"/>
+# GCP Full-Stack Cloud Deployment
 
-## AWS Deployment Order
+## Project Overview
 
-Deploy in this order:
+A scalable full-stack e-commerce application (PlayVault)
+deployed on Google Cloud Platform (GCP), demonstrating
+cloud infrastructure, networking, application deployment,
+load balancing and automatic horizontal scaling.
 
-1. Create Amazon RDS MySQL database.
-2. Deploy the Flask backend on one Amazon Linux EC2 instance.
-3. Deploy the frontend with Nginx on another Amazon Linux EC2 instance.
+The frontend is served using NGINX, while the backend
+uses Python Flask and a managed Cloud SQL for MySQL database.
 
+## Cloud Architecture
+
+![GCP Full-Stack Architecture](docs/architecture/01-gcp-architecture.png)
+
+The application uses a regional external Application Load
+Balancer to distribute HTTP traffic across a zonal Managed
+Instance Group running NGINX. API requests are forwarded
+to a backend Compute Engine VM hosting Flask and connecting to Cloud SQL.
+
+### Network and Request Flow
+
+![Network Flow](docs/architecture/02-gcp-network-flow.png)
+
+### Managed Instance Group and Autoscaling
+
+![MIG and Autoscaling](docs/architecture/03-gcp-autoscaling.png)
+
+The frontend instance group automatically scales between
+1 and 3 instances based on a target CPU utilization of 60%.
+
+### Deployment Workflow
+
+[View the complete deployment workflow](docs/architecture/04-gcp-deployment-workflow.png)
+
+## Technologies Used
+
+| Category | Technology |
+|----------|------------|
+| Cloud Provider | Google Cloud Platform |
+| Compute | Compute Engine |
+| Networking | VPC, Subnets, Firewall Rules |
+| Frontend | HTML, CSS, JavaScript |
+| Web Server | NGINX |
+| Backend | Python Flask |
+| Database | Cloud SQL for MySQL 8.4 |
+| Load Balancing | Regional External Application Load Balancer |
+| Autoscaling | Managed Instance Group |
+| Machine Image | Custom VM Image |
+| Provisioning | Instance Template |
+| Version Control | Git, GitHub |
+
+## Key Features
+
+- Full-stack application deployment on Compute Engine.
+- Custom VPC networking and firewall configuration.
+- NGINX reverse proxy for backend API communication.
+- Private IP communication between frontend and backend.
+- Managed Cloud SQL for MySQL database.
+- Custom VM image for consistent frontend provisioning.
+- Instance template for repeatable VM creation.
+- Managed Instance Group with CPU-based autoscaling.
+- External Application Load Balancer.
+- HTTP health checks and backend health monitoring.
+- Automatic NGINX startup on newly provisioned frontend VMs.
+- Environment-based database and SMTP configuration.
+
+## Autoscaling Configuration
+
+| Parameter | Configuration |
+|-----------|---------------|
+| Minimum Instances | 1 |
+| Maximum Instances | 3 |
+| Target CPU Utilization | 60% |
+| Frontend Port | 8080 |
+| Backend Port | 5000 |
+| Database Port | 3306 |
+| Region | us-central1 |
+
+## Deployment Validation
+
+| Test | Result |
+|------|--------|
+| Frontend deployment | Successful |
+| Backend deployment | Successful |
+| MySQL deployment | Successful |
+| Custom image creation | Successful |
+| Instance template creation | Successful |
+| Managed Instance Group deployment | Successful |
+| Automatic NGINX startup | Verified |
+| Load balancer health check | Healthy |
+| HTTP response | 200 OK |
+| Autoscaling scale-out | Verified: 1 to 3 instances |
+
+## Deployment Documentation
+
+- [Complete GCP Deployment Guide](docs/deployment-guide.md)
+- [Testing and Validation](docs/testing-and-validation.md)
+- [Architecture Diagrams](docs/architecture/)
+- [Deployment Screenshots](screenshots/)
+
+## Deployment Highlights
+
+### PlayVault Application
+
+![PlayVault](screenshots/06-playvault-homepage.jpg)
+
+### Successful MIG Autoscaling: 1 to 3 Instances
+
+![MIG Autoscaling](screenshots/17-autoscaling-scale-out.jpg)
+
+### Cloud SQL Query Insights
+
+![Cloud SQL Monitoring](screenshots/09-cloud-sql-query-insights.jpg)
+
+## Repository Structure
+
+```text
+gcp-full-stack-cloud-deployment/
+├── backend/
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── test.sql
+│   └── .env.example
+├── frontend/
+├── docs/
+├── .gitignore
+└── README.md
 ```
 
-## 1. Create RDS MySQL
+## Security Considerations
 
-In AWS Console:
+- Database and SMTP credentials are configured using
+  environment variables.
+- Sensitive environment files are excluded from Git tracking.
+- Frontend-to-backend communication uses private networking.
+- The database initialization script contains destructive
+  DROP TABLE statements and must only be used in test
+  environments.
+- Application-level authentication and authorization require
+  further hardening before production use.
 
-- Open **RDS**.
-- Create database.
-- Engine: **MySQL**.
-- Template: **Free tier** for practice.
-- DB name: `cloud`
-- Master username: example `admin`
-- Save the password.
-- Public access: choose based on your setup. If backend runs from EC2 in same VPC, public access can be **No**.
-- Security group inbound rule: allow MySQL port `3306` from your EC2 security group.
+## Current Limitations
 
-After RDS is ready, copy the RDS endpoint, for example:
+- HTTPS configuration was not completed due to sandbox
+  permission restrictions.
+- The Flask backend runs on a single Compute Engine VM.
+- Backend and database high availability are not implemented.
+- Autoscaling scale-in and autohealing were not validated.
+- This project is a learning and demonstration environment,
+  not a production-ready deployment.
 
-```bash
-your-rds-endpoint.xxxxxx.ap-south-1.rds.amazonaws.com
-```
+## Future Enhancements
 
-## 2. Connect To Backend EC2
+- HTTPS with managed SSL certificates.
+- Cloud SQL private connectivity and high availability.
+- Backend high availability.
+- Terraform infrastructure automation.
+- CI/CD pipeline integration.
+- Cloud Monitoring and Cloud Logging.
+- Secret Manager integration.
 
+## Learning Outcomes
 
-Update Amazon Linux and install packages:
+- Google Cloud infrastructure provisioning.
+- VPC networking and private IP communication.
+- Linux application deployment.
+- NGINX reverse proxy configuration.
+- Custom VM image and instance template management.
+- Application load balancing and health checks.
+- Horizontal scaling using Managed Instance Groups.
+- Cloud infrastructure troubleshooting.
 
+## Maintainer
 
-For Amazon Linux 2, use:
+**Ventrapragada Venkata Subbarao**
 
-```bash
-sudo yum update -y
-sudo yum install -y git  python3-pip  mariadb105-server
-```
+- [Portfolio](https://www.venkatasubbarao.online/)
+- [GitHub](https://github.com/VENKATASUBBARAO13)
+- [LinkedIn](https://www.linkedin.com/in/ventrapragada-venkata-subbarao/)
 
-Clone your project:
+## Acknowledgements
 
-```bash
-sudo su -
-git clone YOUR_GITHUB_REPO_URL aws-ecommerce-otp-authentication
-cd aws-ecommerce-otp-authentication/backend
-```
-
-## 3. Import Database Schema To RDS
-
-Test RDS connection:
-
-```bash
-mysql -h your-rds-endpoint -u admin -p < test.sql
-```
-
-Import the schema:
-
-```bash
-mysql -h your-rds-endpoint -u admin -pCloud123 < test.sql
-```
-
-## 4. Deploy Backend On EC2
-
-Create Python virtual environment:
-
-```bash
-cd aws-ecommerce-otp-authentication/backend
-python3 -m venv venv
-source venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-Create backend environment file:
-
-```bash
-vi .env
-```
-
-Add these values:
-
-```bash
-PORT=5000
-FLASK_DEBUG=false
-DB_HOST=your-rds-endpoint
-DB_USER=admin
-DB_PASSWORD=your-rds-password
-DB_NAME=cloud
-MAIL_SERVER=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=your-email@gmail.com
-MAIL_PASSWORD=your-gmail-app-password
-```
-
-Test backend manually:
-
-```bash
-source venv/bin/activate
-sudo dnf install -y nodejs npm  #for pm2 installation
-sudo npm install -g pm2
-pm2 --version
-pm2 start app.py --name python-app --interpreter python3
-pm2 status
-pm2 logs python-app
-pm2 save
-pm2 startup
-   or
-python3 app.py
-```
-
-Open another SSH terminal and test:
-
-```bash
-curl http://127.0.0.1:5000/api
-```
-
-You should see:
-
-```json
-{"message":"API is running successfully"}
-```
-
-
-## 5. Connect To Frontend EC2
-
-
-Install packages:
-
-For Amazon Linux 2:
-
-```bash
-sudo yum update -y
-sudo yum install -y git nginx
-sudo systemctl start nginx
-sudo systemctl enable nginx
-sudo systemctl status nginx
-```
-
-Clone project on frontend EC2:
-
-```bash
-sudo su -
-git clone YOUR_GITHUB_REPO_URL aws-ecommerce-otp-authentication
-cd aws-ecommerce-otp-authentication/frontend
-```
-
-## 6. Deploy Frontend With Nginx
-
-Copy frontend files to Nginx web root:
-
-```bash
-sudo cp -r * /usr/share/nginx/html/
-sudo cp -r main/* /usr/share/nginx/html/
-```
-
-Create Nginx config:
-
-```bash
-sudo vi /etc/nginx/conf.d/google-store.conf
-```
-
-Paste:
-
-```nginx
-server {
-    listen 80;
-    server_name _;
-
-    root /usr/share/nginx/html;
-    index index.html;
-
-    location = /api {
-        proxy_pass http://BACKEND_PRIVATE_IP:5000/api;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-
-    location /api/ {
-        proxy_pass http://BACKEND_PRIVATE_IP:5000/api/;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-}
-```
-
-Replace `BACKEND_PRIVATE_IP` with the backend EC2 private IP. Example:
-
-```nginx
-proxy_pass http://172.31.10.25:5000/api;
-proxy_pass http://172.31.10.25:5000/api/;
-```
-
-Remove default config if it exists:
-
-```bash
-sudo rm -f /etc/nginx/conf.d/default.conf
-```
-
-Test and start Nginx:
-
-```bash
-sudo nginx -t
-sudo systemctl enable nginx
-sudo systemctl restart nginx
-sudo systemctl status nginx
-```
+This project adapts an existing e-commerce application
+for deployment on Google Cloud Platform. Credit belongs
+to the original application contributors for their work.
+The GCP infrastructure implementation and deployment
+documentation are maintained as a cloud engineering project.
