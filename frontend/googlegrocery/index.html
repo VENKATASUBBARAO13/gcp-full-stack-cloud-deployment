@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Google – Google Groceries</title>
-  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1200px-Google_%22G%22_logo.svg.png">
+  <title>Playvault — Digital codes</title>
+  
 
   <!-- GSAP + ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -632,23 +632,18 @@ header {
 }
 </style>
   <link rel="stylesheet" href="/mobile.css">
+<link rel="stylesheet" href="/playvault-assets/theme.css">
 </head>
-<body>
+<body class="pv-service pv-googlegrocery"><nav aria-label="Playvault departments" class="pv-nav"><a href="/" class="pv-brand">Playvault</a><div><a href="/computers/">Gaming PCs</a><a href="/earphones/">Gaming audio</a><a href="/electronics/">Consoles</a><a href="/phones/">Handhelds</a><a href="/googleclothes/">Game discs</a><a href="/googlegrocery/">Digital codes</a><a href="/googlemusic/">Game lounge</a><a href="/googlepay/">Mobile top-up</a></div></nav><div class="pv-notice">Demo store · Use test details only. Do not make real payments.</div>
 <!-- Header -->
   <header>
     <div class="container header-inner">
       <a class="brand-block" href="/">
-        <span class="brand-mark">G</span>
-        <img
-          class="brand-logo"
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1200px-Google_%22G%22_logo.svg.png"
-          alt="Google G Logo"
-          width="34"
-          height="34"
-        />
+        <span class="brand-mark">P</span>
+        
         <div class="brand-copy">
-          <div class="logo">Google Grocery</div>
-          <div class="tagline">Fresh under the moonlight</div>
+          <div class="logo">Playvault Digital</div>
+          <div class="tagline">PC game activation codes</div>
         </div>
       </a>
       <label class="header-search">
@@ -693,7 +688,7 @@ header {
   <div class="modal" id="checkout-modal">
     <div class="modal-content" id="modal-content-root">
       <div id="grocery-payment-form">
-        <h3>Grocery Payment</h3>
+        <h3>Digital code checkout</h3>
         <p class="payment-subtitle">Confirm delivery details and complete payment.</p>
         <div class="payment-error" id="payment-error"></div>
         <div class="payment-grid">
@@ -730,7 +725,7 @@ header {
             </div>
           </div>
           <button class="pay-now-btn" style="margin-bottom:0.7rem;background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.16);" onclick="copyGroceryUPI()">Copy UPI ID</button>
-          <button class="pay-now-btn" onclick="completeGroceryPayment('UPI')">Pay Now</button>
+          <button class="pay-now-btn" onclick="completeGroceryPayment('UPI')">Place demo order</button>
         </div>
         <div class="payment-panel" data-payment-panel="Net Banking">
           <p>Select your bank and confirm payment.</p>
@@ -742,7 +737,7 @@ header {
           </select>
           <input id="bank-user" placeholder="User ID" style="margin-top:0.7rem;">
           <input id="bank-password" type="password" placeholder="Password" style="margin-top:0.7rem;">
-          <button class="pay-now-btn" onclick="completeGroceryPayment('Net Banking')" style="margin-top:0.9rem;">Pay Now</button>
+          <button class="pay-now-btn" onclick="completeGroceryPayment('Net Banking')" style="margin-top:0.9rem;">Place demo order</button>
         </div>
         <div class="payment-panel" data-payment-panel="Card">
           <p>Enter card details to place the order.</p>
@@ -754,12 +749,12 @@ header {
             <input id="card-expiry" placeholder="MM/YY">
             <input id="card-cvv" placeholder="CVV" inputmode="numeric">
           </div>
-          <button class="pay-now-btn" onclick="completeGroceryPayment('Card')">Pay Now</button>
+          <button class="pay-now-btn" onclick="completeGroceryPayment('Card')">Place demo order</button>
         </div>
       </div>
       <div id="payment-success">
         <h3>Order Confirmed!</h3>
-        <p>Thank you for shopping with MoonCart. Your fresh items are on the way.</p>
+        <p>Thank you for shopping with Playvault. Your demo order was recorded. Game keys are not issued.</p>
         <div class="modal-receipt-actions" style="display:none;" id="receipt-actions">
           <button id="view-receipt-btn">View Details / Receipt</button>
           <button id="download-receipt-btn">Download Receipt</button>
@@ -784,37 +779,42 @@ header {
   <script>
     // ==== DATA ====
     const rawProducts = [
-      // Fruits (4 items)
-      { id:1, name:"Cosmic Apples (1 kg)", price:3.29, img:"https://i5.walmartimages.com/seo/Fresh-Cosmic-Apples-3-lb-Bag_58c1243d-980a-4f63-95ff-b027a8799966.597f9b87feb4aec17fbfe0d8b2a6adaa.png", cat:"Fruits" },
-      { id:2, name:"Lunar Bananas (bunch)", price:1.69, img:"https://thumbs.dreamstime.com/b/large-bunch-yellow-bananas-hanging-banana-tree-357067936.jpg?w=768", cat:"Fruits" },
-      { id:3, name:"Starlight Oranges (1 kg)", price:3.49, img:"https://supersavings.lk/wp-content/uploads/2021/05/Orange-1.png", cat:"Fruits" },
-      { id:13, name:"Pluto Pears (1 kg)", price:2.95, img:"https://tse1.mm.bing.net/th/id/OIP.N8h4wjceQxLttep9PnQVxAHaHa?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3", cat:"Fruits" },
-      // Vegetables (4 items)
-      { id:4, name:"Meteor Carrots (1 kg)", price:1.39, img:"https://www.butter-n-thyme.com/wp-content/uploads/2022/10/Baltimore-Carrots-types-of-carrots-768x1152.jpg", cat:"Vegetables" },
-      { id:5, name:"Nebula Broccoli (500 g)", price:2.79, img:"https://nebula.org/blog/wp-content/uploads/2023/03/broccoli.jpg", cat:"Vegetables" },
-      { id:6, name:"Galaxy Spinach (200 g)", price:1.99, img:"https://th.bing.com/th/id/R.1f0c87a96ca8aa4823ec27e2ccb5956b?rik=mZ0ISGUVrDqF0A&riu=http%3a%2f%2frukmini1.flixcart.com%2fimage%2f300%2f300%2fxif0q%2fplant-seed%2fw%2fg%2fn%2f1-rty20-greenry-original-imah8gd4p2gg7zcw.jpeg&ehk=vmEMk5t0WOajT3LFoLyei9KoNX7AeBvF2SOViJ13po0%3d&risl=&pid=ImgRaw&r=0", cat:"Vegetables" },
-      { id:14, name:"Celestial Tomatoes (500 g)", price:2.15, img:"https://www.epicgardening.com/wp-content/uploads/2024/06/Ripening-branch-of-red-and-green-tomato.jpeg", cat:"Vegetables" },
-      // Dairy (4 items)
-      { id:7, name:"Moon Milk (1 L)", price:1.29, img:"https://st2.depositphotos.com/1001877/12383/i/600/depositphotos_123834700-stock-photo-milk-carton-packs-isolated-on.jpg", cat:"Dairy" },
-      { id:8, name:"Stellar Cheddar (200 g)", price:4.99, img:"https://media.cnn.com/api/v1/images/stellar/prod/211206051811-21-europe-best-cheeses-cheddar-somerset.jpg?q=h_2813,w_5000,x_0,y_0/h_447", cat:"Dairy" },
-      { id:15, name:"Milky Galaxy Yogurt (400 g)", price:2.25, img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=420&q=80", cat:"Dairy" },
-      { id:16, name:"Astronaut Butter (250 g)", price:3.49, img:"https://foodiosity.com/wp-content/uploads/2021/04/yellow-butter.jpg", cat:"Dairy" },
-      // Bakery (4 items)
-      { id:9, name:"Orbit Bread Loaf", price:2.79, img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=420&q=80", cat:"Bakery" },
-      { id:17, name:"Galactic Croissant", price:1.49, img:"https://assets.wsimgs.com/wsimgs/rk/images/dp/wcm/202227/0015/galaxy-classic-chocolate-croissants-set-of-30-o.jpg", cat:"Bakery" },
-      { id:18, name:"Nebula Baguette", price:2.29, img:"https://assets-eu-01.kc-usercontent.com/559bb7d3-88a4-01c1-79a3-dd4d5b2d2bb0/b952b71e-20ff-4434-9486-5aa0b4378145/1-French-Baguettes.jpg", cat:"Bakery" },
-      { id:19, name:"Meteor Muffins (2 pcs)", price:1.99, img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=420&q=80", cat:"Bakery" },
-      // Meat (4 items)
-      { id:10, name:"Comet Chicken (1 kg)", price:8.49, img:"https://englishmeatempire.com/wp-content/uploads/2023/05/images-51.jpeg", cat:"Meat" },
-      { id:20, name:"Star Steak (400 g)", price:9.99, img:"https://www.homewetbar.com/blog/wp-content/uploads/2014/04/how-to-grill-steak.jpg", cat:"Meat" },
-      { id:21, name:"Moon Mince (500 g)", price:6.79, img:"https://www.hanifaafrozen.sg/media/catalog/product/m/i/mince-meat2.jpg", cat:"Meat" },
-      { id:22, name:"Meteor Sausage Pack", price:4.65, img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=420&q=80", cat:"Meat" },
-      // Pantry (4 items)
-      { id:11, name:"Pasta Nebula (500 g)", price:1.99, img:"https://centslessdeals.com/wp-content/uploads/2022/09/Skillet-Pasta-With-Ground-Beef-TheShortcutKitchen-9-1024x1536.jpg", cat:"Pantry" },
-      { id:12, name:"Marinara Meteor", price:1.49, img:"https://tse1.mm.bing.net/th/id/OIP.16xXLRm_Bwgnp8B5g-XTPwHaLH?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3", cat:"Pantry" },
-      { id:23, name:"Rocket Rice (1 kg)", price:2.19, img:"https://wallpapers.com/images/hd/rice-background-wqjdq3dvpktg1fal.jpg", cat:"Pantry" },
-      { id:24, name:"Astro Oil (1 L)", price:3.29, img:"https://cdn-prod.medicalnewstoday.com/content/images/hero/324/324844/324844_1100.jpg", cat:"Pantry" }
-    ];
+  {
+    "id": 101,
+    "name": "Forza Horizon 5 — Steam code",
+    "price": 42.1566265060241,
+    "img": "/main/art/1551360.jpg",
+    "cat": "Racing"
+  },
+  {
+    "id": 102,
+    "name": "Cyberpunk 2077 — Steam code",
+    "price": 30.10843373493976,
+    "img": "/main/art/1091500.jpg",
+    "cat": "Action RPG"
+  },
+  {
+    "id": 103,
+    "name": "Spider-Man Remastered — Steam code",
+    "price": 48.18072289156626,
+    "img": "/main/art/1817070.jpg",
+    "cat": "Action"
+  },
+  {
+    "id": 104,
+    "name": "Baldur’s Gate 3 — Steam code",
+    "price": 36.13253012048193,
+    "img": "/main/art/1086940.jpg",
+    "cat": "RPG"
+  },
+  {
+    "id": 105,
+    "name": "Hades — Steam code",
+    "price": 13.25301204819277,
+    "img": "/main/art/1145360.jpg",
+    "cat": "Roguelike"
+  }
+];
 
     const categories = ["All", ...new Set(rawProducts.map(p => p.cat))].sort();
 
@@ -894,7 +894,7 @@ header {
         payment_method: paymentMethod,
         payment_status: "paid",
         transaction_reference: `GROCERY-${Date.now()}`,
-        payment_notes: "Google Grocery service order",
+        payment_notes: "Playvault Digital service order",
         items: orderItems
       };
 
@@ -1085,13 +1085,13 @@ header {
       }
       out += "</tbody></table>";
       out += `<div style="border-top:1px dashed #888; margin-top:1.1em;padding-top:.6em;text-align:right;font-weight:700;">Total: ${formatPrice(receiptObj.total)}</div>`;
-      out += "<div style='font-size:0.98em; margin-top:1em;color:#c0c0ff;'>Thank you for your purchase from MoonCart!</div>";
+      out += "<div style='font-size:0.98em; margin-top:1em;color:#c0c0ff;'>Thank you for your purchase from Playvault!</div>";
       return out;
     }
 
     function receiptText(receiptObj) {
       // For downloading as .txt
-      let text = `MoonCart Order Receipt\nDate: ${receiptObj.date}\n\n`;
+      let text = `Playvault Order Receipt\nDate: ${receiptObj.date}\n\n`;
       text += "Product                Qty   Each     Total\n";
       for(const l of receiptObj.lines) {
         // pad name 20, qty 5, each 8, total
@@ -1102,7 +1102,7 @@ header {
         text += `${n} ${q}  ${pe} ${tot}\n`;
       }
       text += `\nTotal: ${formatPrice(receiptObj.total)}\n`;
-      text += "\nThank you for shopping with MoonCart!\n";
+      text += "\nThank you for shopping with Playvault!\n";
       return text;
     }
 
@@ -1125,7 +1125,7 @@ header {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `MoonCart-Receipt-${Date.now()}.txt`;
+      a.download = `Playvault-Receipt-${Date.now()}.txt`;
       document.body.appendChild(a);
       a.click();
       setTimeout(() => {

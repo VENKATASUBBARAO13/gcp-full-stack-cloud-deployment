@@ -2,31 +2,199 @@
 /* Advanced interactions — script.js (shared across categories) */
 /* Sample product catalog (replaceable) */
 const catalog = {
-  electronics: [
-    {id:'e1',name:'Pixel Home Hub',price:6999,img:'https://via.placeholder.com/600x400?text=Hub',rating:4.5,desc:'Smart home hub and speaker.'},
-    {id:'e2',name:'Google Nest Cam',price:9999,img:'https://via.placeholder.com/600x400?text=Cam',rating:4.6,desc:'1080p security camera.'},
-    {id:'e3',name:'Chromecast Ultra',price:3499,img:'https://via.placeholder.com/600x400?text=Cast',rating:4.4,desc:'Stream in 4K HDR.'},
-    {id:'e4',name:'Pixel Buds Max',price:12999,img:'https://via.placeholder.com/600x400?text=Bud',rating:4.3,desc:'Premium audio earphones.'},
-    {id:'e5',name:'Google Router',price:5499,img:'https://via.placeholder.com/600x400?text=Router',rating:4.2,desc:'Fast mesh wifi.'}
+  "computers": [
+    {
+      "id": "pv-pc",
+      "name": "Gaming desktop PC",
+      "price": 84990,
+      "img": "/playvault-assets/pc.png",
+      "rating": 4.5,
+      "desc": "Illustrative gaming desktop"
+    },
+    {
+      "id": "pv-1551360",
+      "name": "Forza Horizon 5 — PC · Steam · Digital code",
+      "price": 3499,
+      "img": "/main/art/1551360.jpg",
+      "rating": 4.5,
+      "desc": "PC · Steam · Digital code"
+    },
+    {
+      "id": "pv-1091500",
+      "name": "Cyberpunk 2077 — PC · Steam · Digital code",
+      "price": 2499,
+      "img": "/main/art/1091500.jpg",
+      "rating": 4.5,
+      "desc": "PC · Steam · Digital code"
+    },
+    {
+      "id": "pv-1817070",
+      "name": "Spider-Man Remastered — PC · Steam · Digital code",
+      "price": 3999,
+      "img": "/main/art/1817070.jpg",
+      "rating": 4.5,
+      "desc": "PC · Steam · Digital code"
+    },
+    {
+      "id": "pv-1086940",
+      "name": "Baldur’s Gate 3 — PC · Steam · Digital code",
+      "price": 2999,
+      "img": "/main/art/1086940.jpg",
+      "rating": 4.5,
+      "desc": "PC · Steam · Digital code"
+    },
+    {
+      "id": "pv-1145360",
+      "name": "Hades — PC · Steam · Digital code",
+      "price": 1100,
+      "img": "/main/art/1145360.jpg",
+      "rating": 4.5,
+      "desc": "PC · Steam · Digital code"
+    }
   ],
-  phones: [
-    {id:'p1', name:'Pixel 10', price:99800, img:'https://www.lesmobiles.com/upload/media/Google_Pixel-10-Pro-concept_intro.jpg', rating:4.7, desc:'AI camera.'},
-    {id:'p2', name:'Pixel Fold', price:129999, img:'https://media.wired.com/photos/6453efc6daed59ebbf4608a7/master/w_2560%2Cc_limit/Google-Pixel-Fold-News-Gear.jpg', rating:4.6, desc:'Foldable display innovation.'},
-    {id:'p3', name:'Pixel 9a', price:29999, img:'https://a.mktgcdn.com/p/EN8VOEChVDriJBDCJDv88rjJUN1BOHDsTH84a3JwN-Q/350x350.png', rating:4.2, desc:'Value flagship.'},
-    {id:'p4', name:'Pixel Watch', price:19999, img:'https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc3/pixelwatch2-header70.jpg', rating:4.1, desc:'Smart wearable.'},
-    {id:'p5', name:'Pixel 9', price:59999, img:'https://store.ee.co.uk/images/product/uni2/DigitalContent/600x450/ht/HTFN_3050C0AE-319F-4429-AB79-0CDA06F64687_large.jpg', rating:4.1, desc:'Flagship phone with AI camera.'},
-    {id:'p6', name:'Pixel 10 XL', price:109999, img:'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1FCrEq.img?w=1280&h=720&m=4&q=70', rating:5, desc:'Powered by the Google Tensor G5 chipset.'}
-
+  "electronics": [
+    {
+      "id": "pv-ps5",
+      "name": "PlayStation 5 — Sony · Disc edition · Console",
+      "price": 54990,
+      "img": "/main/art/ps5.png",
+      "rating": 4.5,
+      "desc": "Disc edition · Console"
+    },
+    {
+      "id": "pv-switch",
+      "name": "Nintendo Switch — Nintendo · Neon · Console",
+      "price": 26999,
+      "img": "/main/art/switch.png",
+      "rating": 4.5,
+      "desc": "Neon · Console"
+    },
+    {
+      "id": "pv-xbox",
+      "name": "Xbox Series X",
+      "price": 49990,
+      "img": "/playvault-assets/xbox.jpg",
+      "rating": 4.5,
+      "desc": "Home gaming console"
+    }
   ],
-  computers: [
-    {id:'c1',name:'Pixelbook Go',price:84999,img:'https://via.placeholder.com/600x400?text=Pixelbook',rating:4.5,desc:'Ultra-portable Chromebook.'},
-    {id:'c2',name:'Chromebox',price:44999,img:'https://via.placeholder.com/600x400?text=Chromebox',rating:4.0,desc:'Compact desktop.'},
-    {id:'c3',name:'Pixel Slate',price:69999,img:'https://via.placeholder.com/600x400?text=Slate',rating:4.3,desc:'Tablet + keyboard.'}
+  "phones": [
+    {
+      "id": "pv-deck",
+      "name": "Steam Deck",
+      "price": 45990,
+      "img": "/playvault-assets/deck.png",
+      "rating": 4.5,
+      "desc": "Handheld PC gaming"
+    },
+    {
+      "id": "pv-switch",
+      "name": "Nintendo Switch — Nintendo · Neon · Console",
+      "price": 26999,
+      "img": "/main/art/switch.png",
+      "rating": 4.5,
+      "desc": "Neon · Console"
+    },
+    {
+      "id": "pv-psp",
+      "name": "PlayStation Portable (pre-owned demo)",
+      "price": 6990,
+      "img": "/playvault-assets/psp.png",
+      "rating": 4.5,
+      "desc": "Portable console"
+    }
   ],
-  earphones: [
-    {id:'b1',name:'Pixel Buds A',price:3999,img:'https://via.placeholder.com/600x400?text=BudsA',rating:4.2,desc:'Comfortable daily buds.'},
-    {id:'b2',name:'Pixel Buds Pro',price:8999,img:'https://via.placeholder.com/600x400?text=Pro',rating:4.5,desc:'Active noise-canceling.'},
-    {id:'b3',name:'Pixel Ear Fit',price:2499,img:'https://via.placeholder.com/600x400?text=Fit',rating:4.0,desc:'Budget wireless buds.'}
+  "earphones": [
+    {
+      "id": "pv-headset",
+      "name": "Wired PC headset",
+      "price": 2499,
+      "img": "/playvault-assets/headset.jpg",
+      "rating": 4.5,
+      "desc": "Voice chat and gaming audio"
+    }
+  ],
+  "storefront": [
+    {
+      "id": "pv-1551360",
+      "name": "Forza Horizon 5 — PC · Steam · Digital code",
+      "price": 3499,
+      "img": "/main/art/1551360.jpg",
+      "rating": 4.5,
+      "desc": "PC · Steam · Digital code"
+    },
+    {
+      "id": "pv-1245620",
+      "name": "Elden Ring — PS5 · Game disc",
+      "price": 2999,
+      "img": "/main/art/1245620.jpg",
+      "rating": 4.5,
+      "desc": "PS5 · Game disc"
+    },
+    {
+      "id": "pv-1091500",
+      "name": "Cyberpunk 2077 — PC · Steam · Digital code",
+      "price": 2499,
+      "img": "/main/art/1091500.jpg",
+      "rating": 4.5,
+      "desc": "PC · Steam · Digital code"
+    },
+    {
+      "id": "pv-1174180",
+      "name": "Red Dead Redemption 2 — PS4 · Game disc",
+      "price": 2199,
+      "img": "/main/art/1174180.jpg",
+      "rating": 4.5,
+      "desc": "PS4 · Game disc"
+    },
+    {
+      "id": "pv-1817070",
+      "name": "Spider-Man Remastered — PC · Steam · Digital code",
+      "price": 3999,
+      "img": "/main/art/1817070.jpg",
+      "rating": 4.5,
+      "desc": "PC · Steam · Digital code"
+    },
+    {
+      "id": "pv-1593500",
+      "name": "God of War — PS4 · Game disc",
+      "price": 1499,
+      "img": "/main/art/1593500.jpg",
+      "rating": 4.5,
+      "desc": "PS4 · Game disc"
+    },
+    {
+      "id": "pv-2358720",
+      "name": "Black Myth: Wukong — PS5 · Game disc",
+      "price": 4999,
+      "img": "/main/art/2358720.jpg",
+      "rating": 4.5,
+      "desc": "PS5 · Game disc"
+    },
+    {
+      "id": "pv-1086940",
+      "name": "Baldur’s Gate 3 — PC · Steam · Digital code",
+      "price": 2999,
+      "img": "/main/art/1086940.jpg",
+      "rating": 4.5,
+      "desc": "PC · Steam · Digital code"
+    },
+    {
+      "id": "pv-292030",
+      "name": "The Witcher 3 — Xbox One · Game disc",
+      "price": 1999,
+      "img": "/main/art/292030.jpg",
+      "rating": 4.5,
+      "desc": "Xbox One · Game disc"
+    },
+    {
+      "id": "pv-1145360",
+      "name": "Hades — PC · Steam · Digital code",
+      "price": 1100,
+      "img": "/main/art/1145360.jpg",
+      "rating": 4.5,
+      "desc": "PC · Steam · Digital code"
+    }
   ]
 };
 
@@ -68,7 +236,7 @@ const themeToggle = document.getElementById('themeToggle');
 const toggleLazy = document.getElementById('toggleLazy');
 const clearSearch = document.getElementById('clearSearch');
 
-pageTitle.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+pageTitle.textContent = "Handhelds";
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ---------- Utility ---------- */

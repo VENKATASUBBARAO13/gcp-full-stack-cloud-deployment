@@ -1,0 +1,92 @@
+/* Shared Playvault service theme. Existing controls and state stay intact. */
+.pv-service{font-family:Arial,system-ui,sans-serif;--pv-bg:#0e1016;--pv-panel:#1a1d25;--pv-line:#30343e;--pv-mint:#62f4c0;--pv-text:#f7f9ff;--pv-muted:#b4bbca}
+.pv-nav{position:relative;z-index:100;max-width:100%;display:flex;align-items:center;gap:22px;padding:16px clamp(14px,4vw,56px);border-bottom:1px solid #30343e;background:#14161d;color:#f7f9ff;font:600 14px/1.5 Arial,sans-serif}
+.pv-nav a{white-space:nowrap;color:#e0e4ee;text-decoration:none;padding:4px 0}
+.pv-nav a:hover,.pv-nav a:focus-visible{color:#62f4c0;text-decoration:underline}
+.pv-nav .pv-brand,.pv-wordmark{font-size:24px;font-weight:900;letter-spacing:-1.2px;color:#62f4c0}
+.pv-nav>div{display:flex;gap:18px;overflow-x:auto;align-items:center;min-width:0;scrollbar-width:thin}
+.pv-notice{position:relative;background:#233b35;color:#c2f8e5;padding:8px 4%;font:13px/1.4 Arial,sans-serif;text-align:center}
+.pv-service .store-home-button{display:none}
+.pv-computers,.pv-earphones,.pv-electronics,.pv-phones{--container:1280px;--accent:#62f4c0;--accent-2:#40b995;--bg:#0e1016;--muted:#d2d8e4;--glass:#171b23;--card:#1a1d25;--glass-border:#30343e}
+.pv-service[data-theme="light"]{--accent:#126953;--accent-2:#0a8767;--bg:#f1f5f9;--card:#fff;--muted:#344154;--glass:#fff;--glass-border:#cdd7df}
+.pv-service .site-header{position:relative;top:0;z-index:40;padding:12px 0 0}
+.pv-service .site-header .nav-inner{flex-wrap:wrap;box-shadow:none;padding:14px 18px}
+.pv-service .nav-actions{flex-wrap:wrap}
+.pv-service .hero-left h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.05em;line-height:1.05}
+.pv-service .main>.hero{padding:32px 4%;background:var(--card);border:1px solid var(--glass-border);border-radius:18px;gap:20px}
+.pv-service .hero-card img{height:160px;object-fit:contain;background:#d1dae3}
+.pv-service .hero-card{box-shadow:none!important}
+.pv-service .card{box-shadow:none;border:1px solid var(--glass-border)}
+.pv-service .thumb{background:#20242e;height:210px}
+.pv-service .thumb img{width:100%;height:100%;object-fit:contain}
+.pv-service .btn.primary,.pv-service .cart-btn{background:var(--pv-mint);color:#09251e;font-weight:bold}
+.pv-service .title{font-size:16px}
+.pv-service .controls{flex-wrap:wrap;gap:10px}
+.pv-service .p-layer{opacity:.035}
+.pv-service .preloader{pointer-events:none;animation:pvFade 3s forwards}
+@keyframes pvFade{0%,60%{opacity:1}100%{opacity:0;visibility:hidden}}
+.pv-googlegrocery{--primary:#126953;--primary-dark:#0a8767;--accent:#62f4c0;--bg:#0e1016;--card-bg:#1a1d25;--text:#f7f9ff;--text-muted:#b4bbca;--border:#30343e;--radius:14px}
+html[data-theme=light] .pv-googlegrocery{--bg:#f1f5f9;--card-bg:white;--text:#162034;--text-muted:#475467;--border:#cdd7df}
+.pv-googlegrocery header{background:#14161d!important}
+.pv-googlegrocery .header-inner{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:14px}
+.pv-googlegrocery .header-actions{position:static!important}
+.pv-googlegrocery .logo{color:#62f4c0}
+.pv-googlegrocery .card img{object-fit:contain;background:#20242e}
+.pv-googleclothes{--primary-color:#62f4c0;--light-black:#ecf1f7;--black:#f7f9ff;--white:#1a1d25;--grey:#b4bbca;background:#0e1016;color:#f7f9ff}
+.pv-googleclothes .navbar{background:#14161d}
+.pv-googleclothes .home_page{position:relative;background:#14161d}
+.pv-googleclothes .home_img img{width:100%;height:410px;object-fit:cover;filter:brightness(.42)}
+.pv-googleclothes .home_txt{color:#fff}
+.pv-googleclothes .home_txt h2,.pv-googleclothes .home_txt p{color:#fff}
+.pv-googleclothes .home_txt button,.pv-googleclothes .buy-now button{background:#126953!important;color:white!important}
+.pv-googleclothes .best-p1{background:#1a1d25;border:1px solid #30343e;border-radius:14px;padding:12px;margin-bottom:16px;overflow:hidden}
+.pv-googleclothes .best-p1 img{width:100%;height:160px;object-fit:contain;background:#222631}
+.pv-googleclothes .best-p1-txt .price,.pv-googleclothes .name-of-p{color:#f7f9ff}
+.pv-googleclothes .collections img,.pv-googleclothes .news img{object-fit:cover}
+.pv-googleclothes footer{background:#14161d;color:#f7f9ff}
+.pv-googleclothes #checkoutModal,.pv-googleclothes #billModal{color:#182136}
+.pv-googlemusic{--primary-color:#62f4c0;--accent-color:#62f4c0;--bg-dark:#0e1016;--bg-light:#1a1d25;--text-light:#f7f9ff;--text-muted:#b4bbca;--glass-bg:#1a1d25}
+.pv-googlemusic .music-player-container{min-height:calc(100vh - 95px)}
+.pv-googlemusic .sidebar{background:#14161d}
+.pv-googlepay{--primary:#126953;--secondary:#0b4637;--accent:#62f4c0;--gradient:linear-gradient(135deg,#126953,#0b4637);--gradient-light:linear-gradient(135deg,#62f4c0,#e9fff8);background:#0e1016;color:#e3e8f2}
+.pv-googlepay header{background:#14161d}
+.pv-googlepay .hero p{color:#c4cddd}
+.pv-googlepay .recharge-card{color:#172033;border-radius:16px}
+.pv-googlepay .section-title{color:#f7f9ff}
+.pv-googlepay .feature-card{color:#172033}
+@media(max-width:800px){
+.pv-nav{padding:10px 14px;gap:12px;flex-wrap:wrap}.pv-nav>div{width:100%;gap:14px}
+.pv-service .main>.hero{grid-template-columns:minmax(0,1fr);padding:22px 16px}
+.pv-service .hero-right{min-width:0}.pv-service .nav-actions{margin-left:0}
+.pv-service .site-header .nav-inner{padding:10px}
+.pv-googlegrocery .header-search{min-width:0;flex:1 1 100%}
+.pv-googleclothes .home_img img{height:330px}
+}
+/* Contrast and responsive refinements */
+.pv-googlegrocery .brand-copy .logo{color:#62f4c0!important}
+.pv-googlegrocery .price{color:#62f4c0}
+html[data-theme=light] .pv-googlegrocery .price{color:#126953}
+.pv-googlegrocery .card-title{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;min-height:42px}
+.pv-googlegrocery .card{display:flex;flex-direction:column}
+.pv-googlegrocery .card-body{flex:1;display:flex;flex-direction:column}
+.pv-googlegrocery .card-body .add-btn{margin-top:auto}
+.pv-googleclothes .home_txt button a{color:#fff!important}
+.pv-googleclothes .seller h2,.pv-googleclothes .news-heading h2{color:#f7f9ff}
+.pv-googlemusic .music-player-container{grid-template-columns:var(--sidebar-width) minmax(0,1fr)}
+.pv-googlemusic .main-content{min-width:0;grid-template-columns:minmax(0,1fr)}
+.pv-googlemusic .player-container{width:100%;min-width:0;gap:24px}
+.pv-googlemusic .song-info{min-width:0;max-width:100%;flex:1 1 0}
+.pv-googlemusic #song-title{white-space:normal;overflow-wrap:anywhere;font-size:clamp(22px,2.4vw,36px);text-shadow:none}
+.pv-googlemusic .queue-item-info{min-width:0}
+.pv-googlemusic .queue-item-info h4{overflow:hidden;text-overflow:ellipsis}
+.pv-googlemusic .sidebar .logo{gap:8px}
+.pv-googlemusic .album-art{background:#242b36}
+.pv-googlemusic .control-btn{padding:7px}
+@media(max-width:1000px){
+.pv-googlemusic .music-player-container{grid-template-columns:minmax(0,1fr)}
+.pv-googlemusic .main-content{padding:18px;gap:20px}
+.pv-googlemusic .player-container{padding:20px 14px}
+.pv-googlemusic .song-info{width:100%;flex:auto}
+.pv-googlemusic .controls{gap:8px}
+.pv-googlemusic .album-art{width:min(230px,100%);height:auto;aspect-ratio:1}
+}

@@ -5,8 +5,8 @@
   <meta name="author" content="Veera Sir">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Google Store — Phones</title>
-<link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1200px-Google_%22G%22_logo.svg.png"> 
+<title>Playvault — Handhelds</title>
+ 
 <meta name="description" content="Advanced demo e-commerce template: animations, carousel, cart, filters, offline" />
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
@@ -43,13 +43,14 @@
     .store-home-button { left: 12px; top: 12px; padding: 9px 13px; }
   }
 </style>
+<link rel="stylesheet" href="/playvault-assets/theme.css">
 </head>
-<body data-category="phones" data-theme="dark">
+<body data-category="phones" data-theme="dark" class="pv-service pv-phones"><nav aria-label="Playvault departments" class="pv-nav"><a href="/" class="pv-brand">Playvault</a><div><a href="/computers/">Gaming PCs</a><a href="/earphones/">Gaming audio</a><a href="/electronics/">Consoles</a><a href="/phones/">Handhelds</a><a href="/googleclothes/">Game discs</a><a href="/googlegrocery/">Digital codes</a><a href="/googlemusic/">Game lounge</a><a href="/googlepay/">Mobile top-up</a></div></nav><div class="pv-notice">Demo store · Use test details only. Do not make real payments.</div>
   <a class="store-home-button" href="/" aria-label="Back to all services">Home</a>
 <div id="preloader" class="preloader" role="status" aria-live="polite">
   <div class="loader">
     <svg viewBox="0 0 100 100" class="spin"><circle cx="50" cy="50" r="40"></circle></svg>
-    <div class="loader-text">Loading Google Store...</div>
+    <div class="loader-text">Loading Playvault...</div>
   </div>
 </div>
 
@@ -58,15 +59,15 @@
   <meta name="author" content="Veera Sir">
 <div class="nav-inner container">
       <span class="brand-text">
-       <img src="https://latestlogo.com/wp-content/uploads/2024/01/google-store-logo.png" alt="Google Store Logo" style="width:132px; height:66px; object-fit:contain; vertical-align:middle; margin-left:6px;">
+       <span class="pv-wordmark">Playvault</span>
       </span>
     </a>
     <nav class="main-nav" aria-label="Primary">
       <ul>
-        <li><a href="/electronics" class="">Electronics</a></li>
-        <li><a href="/phones" class="active">Phones</a></li>
-        <li><a href="/computers" class="">Computers</a></li>
-        <li><a href="/earphones" class="">Earphones</a></li>
+        <li><a href="/electronics" class="">Consoles</a></li>
+        <li><a href="/phones" class="active">Handhelds</a></li>
+        <li><a href="/computers" class="">Gaming PCs</a></li>
+        <li><a href="/earphones" class="">Gaming audio</a></li>
       </ul>
     </nav>
     <div class="nav-actions">
@@ -90,19 +91,19 @@
 <main class="container main" role="main">
   <section class="hero">
     <div class="hero-left reveal">
-      <h1 id="page-title">Phones</h1>
+      <h1 id="page-title">Handhelds</h1>
       <p class="lead" id="page-sub"></p>
       <div class="hero-cta">
         <button id="browseAll" class="btn primary">Browse all</button>
         <button id="viewDeals" class="btn ghost">Top deals</button>
       </div>
       <div class="meta-row">
-        <div class="muted">Free shipping | Secure checkout</div>
+        <div class="muted">Browse the demo catalog</div>
       </div>
     </div>
     <div class="hero-right reveal">
       <div class="hero-card floating" id="hero-feature">
-        <img id="hero-image" src="https://via.placeholder.com/420x280?text=Feature" alt="Featured product" loading="lazy">
+        <img id="hero-image" src="/playvault-assets/deck.png" alt="Featured product" loading="lazy">
         <div class="hero-info">
           <div id="hero-name">Hot pick</div>
           <div id="hero-price">₹0</div>
@@ -292,7 +293,7 @@
   <div class="container">
     <div class="foot-grid">
       <div>
-        <strong>Google Store</strong>
+        <strong>Playvault</strong>
         <p class="muted">developed by Veera Sir</p>
       </div>
       <div class="muted">© <span id="year"></span></div>
@@ -520,7 +521,7 @@ async function viewReceipt() {
   }
 
   const lines = [
-    'Google Store Receipt',
+    'Playvault Receipt',
     '----------------------------',
     `Date: ${date.toLocaleString()}`,
   ];
@@ -541,7 +542,7 @@ async function viewReceipt() {
 
   const receiptHtml = `
     <div style="font-family:sans-serif;max-width:430px;margin:0 auto;border:1px solid #eee;border-radius:8px;padding:24px;box-shadow:0 2px 8px #0002;">
-      <h2 style="text-align:center;color:#4dd784;margin-top:0;">Google Store - Receipt</h2>
+      <h2 style="text-align:center;color:#4dd784;margin-top:0;">Playvault - Receipt</h2>
       <div style="font-size:1.05em;margin:10px 0;"><b>Date:</b> ${date.toLocaleString()}</div>
       ${htmlCustomer}
       <div style="margin:15px 0 14px 0;"><b>Purchased Items:</b></div>
@@ -553,7 +554,7 @@ async function viewReceipt() {
   `;
   const win = window.open("", "_blank", "width=480,height=600");
   if (win) {
-    win.document.write("<title>Google Store Receipt</title>");
+    win.document.write("<title>Playvault Receipt</title>");
     win.document.write(receiptHtml);
     win.document.close();
   }
@@ -578,7 +579,7 @@ function downloadReceipt() {
   }
 
   const lines = [
-    'Google Store Receipt',
+    'Playvault Receipt',
     '----------------------------',
     `Date: ${date.toLocaleString()}`,
     `Name: ${customerName}`,
@@ -690,7 +691,7 @@ async function autoSendReceiptToS3() {
   }
 
   const lines = [
-    'Google Store Receipt',
+    'Playvault Receipt',
     '----------------------------',
     `Date: ${date.toLocaleString()}`,
     `Name: ${customerName}`,

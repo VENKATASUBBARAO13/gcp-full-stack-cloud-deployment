@@ -17,8 +17,8 @@
             }
         })();
     </script>
-    <title>Google Pay</title>
-    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1200px-Google_%22G%22_logo.svg.png">
+    <title>Playvault — Mobile top-up</title>
+    
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Icons -->
@@ -677,8 +677,9 @@
     .store-home-button { left: 12px; top: 12px; padding: 9px 13px; }
   }
 </style>
+<link rel="stylesheet" href="/playvault-assets/theme.css">
 </head>
-<body>
+<body class="pv-service pv-googlepay"><nav aria-label="Playvault departments" class="pv-nav"><a href="/" class="pv-brand">Playvault</a><div><a href="/computers/">Gaming PCs</a><a href="/earphones/">Gaming audio</a><a href="/electronics/">Consoles</a><a href="/phones/">Handhelds</a><a href="/googleclothes/">Game discs</a><a href="/googlegrocery/">Digital codes</a><a href="/googlemusic/">Game lounge</a><a href="/googlepay/">Mobile top-up</a></div></nav><div class="pv-notice">Demo store · Use test details only. Do not make real payments.</div>
   <a class="store-home-button" href="/" aria-label="Back to all services">Home</a>
     <!-- Loading Screen -->
     <div class="loading" id="loading">
@@ -692,7 +693,7 @@
 <nav>
             <div class="logo">
                 <i class="fab fa-google-pay"></i>
-                Google Pay
+                Playvault Top-up
             </div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
@@ -744,14 +745,14 @@
 
     <!-- Hero Section -->
     <section class="hero" id="home">
-        <h1 class="animate__animated animate__fadeInDown">Google Pay</h1>
-        <p class="animate__animated animate__fadeInUp">Recharge any mobile number in seconds. Get exclusive cashback offers on every transaction!</p>
+        <h1 class="animate__animated animate__fadeInDown">Playvault Top-up</h1>
+        <p class="animate__animated animate__fadeInUp">Choose a demo mobile data or talktime plan for gaming on the go.</p>
     </section>
 
     <!-- Recharge Form -->
     <div class="recharge-container" id="recharge">
         <div class="recharge-card">
-            <h2 class="form-title">Recharge Your Mobile</h2>
+            <h2 class="form-title">Mobile data &amp; talktime</h2>
             <div class="form-steps">
                 <div class="step active" data-step="1">1. Mobile Details</div>
                 <div class="step" data-step="2">2. Select Plan</div>
@@ -893,7 +894,7 @@
 
             <div class="success-message" id="successMessage">
                 <i class="fas fa-check-circle"></i>
-                <h3>Recharge Successful!</h3>
+                <h3>Demo recharge recorded!</h3>
                 <p>Your mobile has been recharged successfully.</p>
                 <div class="recharge-details" id="receiptDetails" style="margin: 1.5rem 0 1rem 0; padding: 1rem; background: #f3f8ff; border-radius: 8px; color: #26367a;">
                     <div><strong>Mobile Number:</strong> <span id="successMobile"></span></div>
@@ -1001,7 +1002,7 @@
                     var total = document.getElementById('successTotal').textContent || "-";
                     var date = new Date();
                     var receiptTxt =
-                        "------ Google Pay Recharge Receipt ------\n" +
+                        "------ Playvault Top-up Recharge Receipt ------\n" +
                         "Date: " + date.toLocaleString() + "\n" +
                         "Mobile Number: " + mobile + "\n" +
                         "Operator: " + operator + "\n" +
@@ -1009,7 +1010,7 @@
                         "Total Amount: " + total + "\n" +
                         "Transaction ID: GPAY-" + date.getTime() + "\n" +
                         "----------------------------------------\n" +
-                        "Thank you for using Google Pay! by Veera Sir";
+                        "Thank you for using Playvault Top-up! by Veera Sir";
                     // Download as text file
                     var blob = new Blob([receiptTxt], {type: "text/plain"});
                     var link = document.createElement("a");
@@ -1025,7 +1026,7 @@
 
     <!-- Features Section -->
     <section class="features">
-        <h2 class="section-title">Why Choose Google Pay?</h2>
+        <h2 class="section-title">Mobile recharge demo</h2>
         <div class="features-grid">
             <div class="feature-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
                 <div class="feature-icon">
@@ -1038,14 +1039,14 @@
                 <div class="feature-icon">
                     <i class="fas fa-shield-alt"></i>
                 </div>
-                <h3>100% Secure</h3>
+                <h3>Demo payment</h3>
                 <p>Bank-grade encryption and PCI DSS compliance ensure your transactions are safe.</p>
             </div>
             <div class="feature-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
                 <div class="feature-icon">
                     <i class="fas fa-tags"></i>
                 </div>
-                <h3>Best Offers</h3>
+                <h3>Sample plans</h3>
                 <p>Exclusive cashback, discounts, and promo codes on every recharge.</p>
             </div>
             <div class="feature-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
@@ -1063,7 +1064,7 @@
             <div class="footer-col">
                 <div class="logo" style="color: white; margin-bottom: 1rem;">
                     <i class="fas fa-bolt"></i>
-                    Google Pay
+                    Playvault Top-up
                 </div>
                 <p>The fastest and most reliable mobile recharge platform in India. Trusted by millions.</p>
             </div>
@@ -1109,7 +1110,7 @@
             </div>
         </div>
         <div class="copyright">
-            © 2025 Google Pay. All rights reserved by Veera Sir .
+            © 2025 Playvault Top-up. All rights reserved by Veera Sir .
         </div>
     </footer>
     <!-- Toast Notification -->
